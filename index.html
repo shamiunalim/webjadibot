@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b14">
+  <title>Zhenith Jadibot</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, #182449 0%, transparent 45%),
+        #080b14;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(17, 24, 43, .95);
+      border: 1px solid #263451;
+      border-radius: 22px;
+      padding: 28px 23px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    }
+
+    .logo {
+      width: 65px;
+      height: 65px;
+      margin: 0 auto 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #4778ff, #784cff);
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 25px;
+      letter-spacing: 3px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #8998b5;
+      font-size: 13px;
+      margin-top: 8px;
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #bdc9df;
+      margin-bottom: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid #30405f;
+      background: #0c1323;
+      color: white;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #648cff;
+    }
+
+    .hint {
+      color: #7788a7;
+      font-size: 11px;
+      margin-top: 8px;
+    }
+
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 18px;
+      background: linear-gradient(135deg, #4778ff, #7650ff);
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    .result {
+      display: none;
+      margin-top: 25px;
+      padding: 18px;
+      background: #0b1221;
+      border: 1px solid #263451;
+      border-radius: 15px;
+      text-align: center;
+    }
+
+    .result-label {
+      color: #8798b8;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .code {
+      font-size: 29px;
+      font-weight: bold;
+      letter-spacing: 5px;
+      margin: 15px 0;
+      color: #80a5ff;
+      overflow-wrap: anywhere;
+    }
+
+    .copy {
+      margin-top: 0;
+      padding: 12px;
+      background: #1c2b49;
+    }
+
+    .status {
+      margin-top: 15px;
+      color: #9eacc6;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .message {
+      color: #ff8585;
+      font-size: 12px;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    .footer {
+      text-align: center;
+      color: #65738e;
+      font-size: 11px;
+      margin-top: 25px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <div class="logo">Z</div>
+
+    <h1>ZHENITH</h1>
+    <p class="subtitle">WhatsApp Jadibot Service</p>
+
+    <label for="phone">Nomor WhatsApp</label>
+    <input
+      type="tel"
+      id="phone"
+      placeholder="Contoh: 628123456789"
+      autocomplete="tel"
+    >
+
+    <p class="hint">
+      Gunakan kode negara 62 tanpa tanda + atau angka 0 di depan.
+    </p>
+
+    <button id="createBtn" onclick="createBot()">
+      Buat Jadibot
+    </button>
+
+    <section class="result" id="result">
+      <div class="result-label">PAIRING CODE</div>
+      <div class="code" id="pairingCode">--------</div>
+
+      <button class="copy" onclick="copyCode()">
+        Salin Pairing Code
+      </button>
+
+      <div class="status" id="status">
+        Menunggu kode pairing...
+      </div>
+
+      <div class="message" id="error"></div>
+    </section>
+
+    <div class="footer">
+      Powered by Zhenith • Zapo Engine
+    </div>
+  </main>
+
+  <script>
+    // URL ini akan diganti otomatis oleh bot Zhenith melalui GitHub.
+    const API_URL = "__ZHENITH_API_URL__";
+
+    let requestId = null;
+    let pollTimer = null;
+    let polling = false;
+
+    const phoneInput = document.getElementById("phone");
+    const createBtn = document.getElementById("createBtn");
+    const resultBox = document.getElementById("result");
+    const pairingCode = document.getElementById("pairingCode");
+    const statusText = document.getElementById("status");
+    const errorText = document.getElementById("error");
+
+    async function createBot() {
+      const phoneNumber = phoneInput.value.replace(/\D/g, "");
+
+      if (!/^62[0-9]{8,13}$/.test(phoneNumber)) {
+        alert("Nomor WhatsApp tidak valid. Gunakan format 62xxxxxxxxxx.");
+        return;
+      }
+
+      if (!API_URL.startsWith("https://")) {
+        alert("Server Jadibot belum tersedia. Silakan coba lagi nanti.");
+        return;
+      }
+
+      stopPolling();
+
+      createBtn.disabled = true;
+      createBtn.textContent = "Memproses...";
+      resultBox.style.display = "block";
+      pairingCode.textContent = "--------";
+      statusText.textContent = "Menghubungi server...";
+      errorText.textContent = "";
+
+      try {
+        const response = await fetch(`${API_URL}/api/jadibot`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ phoneNumber })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success || !data.requestId) {
+          throw new Error(data.error || "Gagal membuat Jadibot.");
+        }
+
+        requestId = data.requestId;
+        statusText.textContent = "Session dibuat. Menunggu pairing code...";
+
+        polling = true;
+        pollStatus();
+
+      } catch (error) {
+        errorText.textContent = error.message || "Tidak dapat menghubungi server.";
+        statusText.textContent = "Gagal membuat Jadibot.";
+        createBtn.disabled = false;
+        createBtn.textContent = "Buat Jadibot";
+      }
+    }
+
+    async function pollStatus() {
+      if (!polling || !requestId) return;
+
+      try {
+        const response = await fetch(
+          `${API_URL}/api/jadibot/${encodeURIComponent(requestId)}`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(data.error || "Gagal mengambil status.");
+        }
+
+        if (data.pairingCode) {
+          pairingCode.textContent = data.pairingCode;
+        }
+
+        if (data.status === "waiting") {
+          statusText.textContent = "Kode pairing tersedia. Masukkan kode tersebut di WhatsApp.";
+        } else if (data.status === "connected" || data.status === "paired") {
+          statusText.textContent = "✓ WhatsApp berhasil terhubung!";
+          finishPolling();
+          return;
+        } else if (data.status === "creating") {
+          statusText.textContent = "Sedang membuat session...";
+        } else if (data.status === "error" || data.status === "failed") {
+          throw new Error(data.error || "Pembuatan session gagal.");
+        } else {
+          statusText.textContent = "Status: " + data.status;
+        }
+
+      } catch (error) {
+        errorText.textContent = error.message || "Terjadi kesalahan.";
+        finishPolling();
+        return;
+      }
+
+      if (polling) {
+        pollTimer = setTimeout(pollStatus, 2000);
+      }
+    }
+
+    function stopPolling() {
+      polling = false;
+      clearTimeout(pollTimer);
+    }
+
+    function finishPolling() {
+      stopPolling();
+      createBtn.disabled = false;
+      createBtn.textContent = "Buat Jadibot";
+    }
+
+    async function copyCode() {
+      const code = pairingCode.textContent.trim();
+
+      if (!code || code === "--------") {
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(code);
+        statusText.textContent = "Pairing code berhasil disalin.";
+      } catch {
+        errorText.textContent = "Gagal menyalin kode. Silakan salin secara manual.";
+      }
+    }
+  </script>
+</body>
+</html>
