@@ -1,0 +1,1340 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f2f7ff">
+<title>ZHENITH — Jadibot Platform</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #050b19;
+  --panel: rgba(13, 28, 54, .72);
+  --blue: #168bff;
+  --cyan: #50d8ff;
+  --text: #edf6ff;
+  --muted: #8ba5c5;
+  --border: rgba(100, 174, 255, .18);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Inter, sans-serif;
+  background:
+    radial-gradient(ellipse at 50% -20%, #123b72 0%, transparent 48%),
+    radial-gradient(ellipse at 100% 50%, #071b39 0%, transparent 40%),
+    var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .22;
+  background-image:
+    linear-gradient(rgba(75, 151, 255, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(75, 151, 255, .07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+  z-index: -1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input {
+  font: inherit;
+}
+
+.navbar {
+  width: 100%;
+  height: 82px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  background: rgba(5, 11, 25, .76);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(22px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 13px;
+  border: 1px solid rgba(126, 195, 255, .5);
+  box-shadow: 0 0 25px rgba(22, 139, 255, .4);
+  transform: perspective(150px) rotateY(-12deg);
+}
+
+.brand-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  transition: .25s;
+  cursor: pointer;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--cyan);
+}
+
+.nav-contact {
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0877ed, #24b8ff);
+  color: white !important;
+  box-shadow: 0 5px 22px #0877ed45;
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 0;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(30, 130, 255, .1);
+  color: var(--text);
+  font-size: 21px;
+  cursor: pointer;
+  transition: .25s;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  transform: rotate(15deg);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding-top: 82px;
+  animation: pageIn .45s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+  width: min(1160px, 88%);
+  margin: auto;
+}
+
+.hero {
+  min-height: 690px;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 50px;
+  padding-top: 45px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--cyan);
+  background: rgba(28, 133, 255, .1);
+  border: 1px solid rgba(74, 174, 255, .25);
+  padding: 9px 15px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 25px;
+}
+
+.tag-dot {
+  width: 7px;
+  height: 7px;
+  background: #39d6ff;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #39d6ff;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 6vw, 75px);
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -3px;
+  margin-bottom: 25px;
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, #3d9cff, #69e4ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  max-width: 510px;
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 34px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 15px 24px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+  transition: .25s;
+}
+
+.btn-primary {
+  color: white;
+  background: linear-gradient(135deg, #0877ed, #24b8ff);
+  box-shadow: 0 8px 28px #0877ed45;
+}
+
+.btn-secondary {
+  color: #cce7ff;
+  background: rgba(255,255,255,.04);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.15);
+}
+
+.hero-visual {
+  min-height: 490px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  perspective: 1000px;
+}
+
+.orbit {
+  position: absolute;
+  width: 390px;
+  height: 390px;
+  border: 1px solid rgba(55, 164, 255, .24);
+  border-radius: 50%;
+  transform: rotateX(68deg) rotateZ(-25deg);
+  box-shadow: 0 0 40px rgba(0, 119, 255, .08);
+  animation: orbit 15s linear infinite;
+}
+
+.orbit.two {
+  width: 310px;
+  height: 460px;
+  transform: rotateX(68deg) rotateZ(55deg);
+  border-color: rgba(62, 218, 255, .23);
+  animation-duration: 19s;
+  animation-direction: reverse;
+}
+
+.orbit.three {
+  width: 450px;
+  height: 270px;
+  transform: rotateX(70deg) rotateZ(15deg);
+  border-color: rgba(65, 137, 255, .2);
+  animation-duration: 24s;
+}
+
+@keyframes orbit {
+  to { rotate: 360deg; }
+}
+
+.hero-cube {
+  width: 170px;
+  height: 170px;
+  border-radius: 38px;
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+  border: 1px solid rgba(135, 205, 255, .65);
+  box-shadow:
+    0 0 35px rgba(0, 136, 255, .45),
+    0 0 100px rgba(0, 119, 255, .25),
+    inset 0 0 30px rgba(255,255,255,.1);
+  transform: perspective(700px) rotateY(-18deg) rotateX(12deg);
+  animation: float 5s ease-in-out infinite;
+}
+
+.hero-cube img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@keyframes float {
+  0%, 100% { transform: perspective(700px) rotateY(-18deg) rotateX(12deg) translateY(0); }
+  50% { transform: perspective(700px) rotateY(18deg) rotateX(-8deg) translateY(-20px); }
+}
+
+.floating-card {
+  position: absolute;
+  z-index: 4;
+  padding: 14px 17px;
+  border: 1px solid var(--border);
+  background: rgba(9, 27, 54, .85);
+  backdrop-filter: blur(15px);
+  border-radius: 13px;
+  box-shadow: 0 12px 35px #0005;
+  font-size: 11px;
+  color: #b9d9ff;
+}
+
+.floating-card strong {
+  display: block;
+  color: white;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.float-one {
+  top: 75px;
+  right: 0;
+  animation: float 5s ease-in-out infinite;
+}
+
+.float-two {
+  bottom: 80px;
+  left: 0;
+  animation: float 6s ease-in-out infinite reverse;
+}
+
+.section {
+  padding: 100px 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-heading span {
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  font-size: clamp(28px, 4vw, 43px);
+  margin-top: 13px;
+  font-weight: 900;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 13px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.feature-card {
+  padding: 30px;
+  min-height: 220px;
+  border-radius: 19px;
+  border: 1px solid var(--border);
+  background: linear-gradient(145deg, rgba(19, 46, 83, .72), rgba(7, 18, 37, .8));
+  transition: .3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(61, 173, 255, .55);
+  box-shadow: 0 15px 45px #0877ed18;
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  border-radius: 13px;
+  background: rgba(27, 139, 255, .16);
+  border: 1px solid rgba(68, 169, 255, .25);
+  margin-bottom: 22px;
+}
+
+.feature-card h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.feature-card p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* JADIBOT */
+
+.jadibot-wrap {
+  max-width: 650px;
+  margin: 65px auto 100px;
+}
+
+.jadibot-card {
+  padding: 38px;
+  background: linear-gradient(145deg, rgba(18, 43, 79, .85), rgba(7, 17, 35, .9));
+  border: 1px solid rgba(90, 171, 255, .25);
+  border-radius: 22px;
+  box-shadow: 0 25px 80px #0005, 0 0 50px #0877ed12;
+}
+
+.jadibot-card h2 {
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.jadibot-card > p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.input-label {
+  display: block;
+  color: #c9e4ff;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.phone-input {
+  width: 100%;
+  padding: 17px;
+  color: white;
+  background: rgba(1, 9, 22, .65);
+  border: 1px solid rgba(104, 175, 255, .25);
+  border-radius: 11px;
+  outline: none;
+  font-size: 15px;
+  transition: .25s;
+}
+
+.phone-input:focus {
+  border-color: #299dff;
+  box-shadow: 0 0 0 3px #168bff18;
+}
+
+.phone-input::placeholder {
+  color: #627d9f;
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 17px;
+}
+
+.submit-btn:disabled {
+  opacity: .55;
+  cursor: wait;
+  transform: none;
+}
+
+.result-box {
+  display: none;
+  margin-top: 25px;
+  padding: 22px;
+  border-radius: 14px;
+  background: rgba(1, 10, 24, .65);
+  border: 1px solid var(--border);
+}
+
+.result-box.show {
+  display: block;
+}
+
+.status-text {
+  color: var(--cyan);
+  font-size: 12px;
+  margin-bottom: 15px;
+  line-height: 1.7;
+}
+
+.pairing-code {
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  text-align: center;
+  padding: 18px 5px;
+  color: #65dfff;
+  text-shadow: 0 0 20px #168bff80;
+  overflow-wrap: anywhere;
+}
+
+.copy-btn {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.small-note {
+  color: #718ba9;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 17px;
+}
+
+/* DEVELOPER */
+
+.developer-card {
+  max-width: 650px;
+  margin: 65px auto 100px;
+  padding: 45px;
+  text-align: center;
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(18, 43, 79, .8), rgba(7, 17, 35, .9));
+  border: 1px solid var(--border);
+}
+
+.dev-avatar {
+  width: 105px;
+  height: 105px;
+  margin: 0 auto 25px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #0877ed, #43d8ff);
+  box-shadow: 0 0 45px #168bff55;
+  font-size: 37px;
+  font-weight: 900;
+}
+
+.developer-card h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.developer-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+  margin-bottom: 25px;
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 30px 7%;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  color: #718ba9;
+  font-size: 11px;
+}
+
+.footer strong {
+  color: #b9d9ff;
+}
+
+@media(max-width: 850px) {
+  .navbar {
+    height: 72px;
+    padding: 0 6%;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    width: 100%;
+    padding: 25px 7%;
+    background: rgba(5, 13, 29, .97);
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 75px;
+    gap: 0;
+    text-align: center;
+  }
+
+  .hero p {
+    margin: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-visual {
+    min-height: 420px;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 75px 0;
+  }
+
+  .jadibot-card,
+  .developer-card {
+    padding: 27px 22px;
+  }
+}
+
+@media(max-width: 430px) {
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .hero-visual {
+    min-height: 350px;
+  }
+
+  .orbit {
+    width: 290px;
+    height: 290px;
+  }
+
+  .orbit.two {
+    width: 240px;
+    height: 340px;
+  }
+
+  .orbit.three {
+    width: 330px;
+    height: 220px;
+  }
+
+  .hero-cube {
+    width: 135px;
+    height: 135px;
+  }
+
+  .float-one {
+    right: -5px;
+    top: 35px;
+  }
+
+  .float-two {
+    left: -5px;
+    bottom: 35px;
+  }
+}
+
+/* LIGHT MODE */
+
+body.light-mode {
+  --bg: #f2f7ff;
+  --panel: rgba(255,255,255,.85);
+  --text: #10213c;
+  --muted: #62758f;
+  --border: rgba(35, 111, 190, .18);
+
+  background:
+    radial-gradient(ellipse at 50% -20%, #c8e4ff 0%, transparent 55%),
+    radial-gradient(ellipse at 100% 50%, #e0edff 0%, transparent 45%),
+    #f2f7ff;
+
+  color: var(--text);
+}
+
+body.light-mode::before {
+  opacity: .35;
+}
+
+.light-mode .navbar {
+  background: rgba(245, 250, 255, .85);
+  border-color: var(--border);
+}
+
+.light-mode .nav-links a {
+  color: #526984;
+}
+
+.light-mode .nav-links a:hover,
+.light-mode .nav-links a.active {
+  color: #0877ed;
+}
+
+.light-mode .nav-links .nav-contact {
+  color: white !important;
+}
+
+.light-mode .feature-card,
+.light-mode .jadibot-card,
+.light-mode .developer-card {
+  background: linear-gradient(145deg, #ffffff, #eaf3ff);
+  border-color: rgba(35, 111, 190, .2);
+  box-shadow: 0 15px 40px rgba(30, 90, 160, .08);
+}
+
+.light-mode .feature-card h3,
+.light-mode .jadibot-card h2,
+.light-mode .developer-card h2 {
+  color: #10213c;
+}
+
+.light-mode .feature-card p,
+.light-mode .jadibot-card > p,
+.light-mode .developer-card p {
+  color: #62758f;
+}
+
+.light-mode .phone-input {
+  background: #fff;
+  color: #10213c;
+  border-color: #b8cee8;
+}
+
+.light-mode .phone-input::placeholder {
+  color: #8a9db5;
+}
+
+.light-mode .input-label {
+  color: #29496f;
+}
+
+.light-mode .result-box {
+  background: #eaf3ff;
+  border-color: #c4dcf7;
+}
+
+.light-mode .footer {
+  border-color: var(--border);
+  color: #62758f;
+}
+
+.light-mode .footer strong {
+  color: #0877ed;
+}
+
+.light-mode .nav-links {
+  background: rgba(245, 250, 255, .98);
+}
+
+.light-mode .menu-toggle {
+  color: #10213c;
+}
+
+.light-mode .floating-card {
+  background: rgba(255, 255, 255, .9);
+  color: #526984;
+  border-color: rgba(35, 111, 190, .2);
+}
+
+.light-mode .floating-card strong {
+  color: #10213c;
+}
+
+.light-mode .btn-secondary {
+  color: #17518a;
+  background: rgba(22, 139, 255, .08);
+  border-color: rgba(35, 111, 190, .2);
+}
+
+.light-mode .small-note {
+  color: #7186a1;
+}
+
+.light-mode .status-text {
+  color: #0877ed;
+}
+
+.light-mode .theme-toggle {
+  color: #10213c;
+  background: rgba(22, 139, 255, .1);
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="brand" onclick="showPage('home')">
+    <div class="brand-icon">
+      <img src="https://cdn.nekohime.site/file/gv72sy2c.jpg" alt="Zhenith Logo">
+    </div>
+    <span>ZHENITH</span>
+  </div>
+
+  <div class="nav-actions">
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeButton" aria-label="Ganti tema">☾</button>
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
+  </div>
+
+  <nav class="nav-links" id="navLinks">
+    <a class="active" onclick="showPage('home', this)">Home</a>
+    <a onclick="showPage('jadibot', this)">Jadibot</a>
+    <a onclick="showPage('features', this)">Features</a>
+    <a onclick="showPage('developer', this)">Developer</a>
+    <a class="nav-contact" href="https://wa.me/6281949078031" target="_blank">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="page active" id="home">
+  <div class="container">
+    <div class="hero">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <span class="tag-dot"></span>
+          NEXT GENERATION WHATSAPP PLATFORM
+        </div>
+
+        <h1>
+          CONNECT<br>
+          YOUR WORLD<br>
+          WITH <span class="gradient-text">ZHENITH.</span>
+        </h1>
+
+        <p>
+          Platform WhatsApp automation generasi baru.
+          Hubungkan akun WhatsApp kamu dengan sistem Zhenith
+          melalui proses pairing yang cepat dan praktis.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="showPage('jadibot')">
+            Mulai Jadibot →
+          </button>
+          <button class="btn btn-secondary" onclick="showPage('features')">
+            Jelajahi Fitur
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="orbit"></div>
+        <div class="orbit two"></div>
+        <div class="orbit three"></div>
+
+        <div class="hero-cube">
+          <img src="https://cdn.nekohime.site/file/2w5gnj1k.jpg" alt="Zhenith">
+        </div>
+
+        <div class="floating-card float-one">
+          <strong>ZHENITH SYSTEM</strong>
+          Online Platform
+        </div>
+
+        <div class="floating-card float-two">
+          <strong>CONNECTION</strong>
+          WhatsApp Integration
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="section-heading">
+        <span>EXPLORE ZHENITH</span>
+        <h2>Built for a Better Connection</h2>
+        <p>Teknologi sederhana untuk pengalaman WhatsApp yang lebih praktis.</p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">◈</div>
+          <h3>Easy Connection</h3>
+          <p>Hubungkan WhatsApp kamu menggunakan sistem pairing yang mudah digunakan.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⌘</div>
+          <h3>Smart Automation</h3>
+          <p>Dukungan sistem otomatisasi untuk membantu aktivitas WhatsApp.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">✧</div>
+          <h3>Modern Platform</h3>
+          <p>Tampilan modern dengan pengalaman penggunaan yang responsif.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JADIBOT -->
+<section class="page" id="jadibot">
+  <div class="container">
+    <div class="jadibot-wrap">
+      <div class="section-heading">
+        <span>WHATSAPP CONNECTION</span>
+        <h2>Jadibot Platform</h2>
+        <p>Masukkan nomor WhatsApp untuk mendapatkan kode pairing.</p>
+      </div>
+
+      <div class="jadibot-card">
+        <h2>Connect WhatsApp</h2>
+        <p>
+          Masukkan nomor WhatsApp aktif dengan kode negara.
+          Contoh: 628123456789.
+        </p>
+
+        <label class="input-label" for="phoneNumber">NOMOR WHATSAPP</label>
+        <input
+          class="phone-input"
+          id="phoneNumber"
+          type="tel"
+          inputmode="numeric"
+          placeholder="628xxxxxxxxxx"
+          autocomplete="tel"
+        >
+
+        <button class="btn btn-primary submit-btn" id="startButton" onclick="startJadibot()">
+          Generate Pairing Code →
+        </button>
+
+        <div class="result-box" id="resultBox">
+          <div class="status-text" id="statusText">Menghubungkan...</div>
+          <div class="pairing-code" id="pairingCode"></div>
+          <button class="btn btn-secondary copy-btn" id="copyButton" onclick="copyPairingCode()" style="display:none">
+            Salin Kode
+          </button>
+        </div>
+
+        <div class="small-note">
+          Pastikan nomor WhatsApp benar. Jangan bagikan kode pairing kepada orang lain.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="page" id="features">
+  <div class="container">
+    <div class="section">
+      <div class="section-heading">
+        <span>PLATFORM CAPABILITIES</span>
+        <h2>Explore Our Features</h2>
+        <p>Fitur yang dirancang untuk memberikan pengalaman lebih baik.</p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">◈</div>
+          <h3>Multi Session</h3>
+          <p>Dukungan sistem session untuk mengelola koneksi WhatsApp.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Fast Pairing</h3>
+          <p>Proses pairing melalui kode yang ditampilkan pada website.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⌘</div>
+          <h3>Automation</h3>
+          <p>Dirancang untuk mendukung berbagai kebutuhan otomatisasi.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">◉</div>
+          <h3>Responsive Design</h3>
+          <p>Tampilan menyesuaikan perangkat desktop maupun smartphone.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">✧</div>
+          <h3>Modern Interface</h3>
+          <p>Antarmuka futuristik dengan visual biru dan efek glass.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">∞</div>
+          <h3>Easy Access</h3>
+          <p>Akses fitur melalui navigasi website yang sederhana.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEVELOPER -->
+<section class="page" id="developer">
+  <div class="container">
+    <div class="developer-card">
+      <div class="dev-avatar">M</div>
+      <div class="hero-tag">DEVELOPER & CREATOR</div>
+      <h2>Maxiel Nuoye</h2>
+      <p>
+        Developer di balik project Zhenith.
+        Mengembangkan sistem dan pengalaman digital
+        untuk platform WhatsApp automation.
+      </p>
+      <a class="btn btn-primary" href="https://wa.me/6281949078031" target="_blank">
+        Contact Developer →
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div><strong>ZHENITH</strong> — Next Generation WhatsApp Platform</div>
+  <div>© 2026 Zhenith. All rights reserved.</div>
+</footer>
+
+<script>
+// THEME SYSTEM
+
+function applyTheme(theme) {
+  const isLight = theme === 'light';
+
+  document.body.classList.toggle('light-mode', isLight);
+
+  const button = document.getElementById('themeButton');
+  if (button) {
+    button.textContent = isLight ? '☀' : '☾';
+  }
+
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) {
+    themeMeta.content = isLight ? '#f2f7ff' : '#050b19';
+  }
+}
+
+function toggleTheme() {
+  const isLight = !document.body.classList.contains('light-mode');
+  const theme = isLight ? 'light' : 'dark';
+
+  localStorage.setItem('zhenith-theme', theme);
+  applyTheme(theme);
+}
+
+// Default LIGHT MODE
+const savedTheme = localStorage.getItem('zhenith-theme');
+applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+// ORIGINAL JADIBOT SYSTEM
+
+let API_URL = '';
+let currentPairingCode = '';
+let pollingTimer = null;
+let requestActive = false;
+
+async function loadApiConfig() {
+  try {
+    const response = await fetch('./asaa.json?t=' + Date.now(), {
+      cache: 'no-store'
+    });
+
+    if (!response.ok) {
+      throw new Error('asaa.json tidak ditemukan');
+    }
+
+    const config = await response.json();
+
+    if (!config.apiUrl) {
+      throw new Error('apiUrl tidak tersedia di asaa.json');
+    }
+
+    API_URL = config.apiUrl.replace(/\/+$/, '');
+  } catch (error) {
+    console.error('API config:', error);
+    API_URL = '';
+  }
+}
+
+function showPage(pageId, clickedLink) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  const target = document.getElementById(pageId);
+  if (target) target.classList.add('active');
+
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.classList.remove('active');
+  });
+
+  if (clickedLink) {
+    clickedLink.classList.add('active');
+  } else {
+    const matching = [...document.querySelectorAll('.nav-links a')]
+      .find(link => link.getAttribute('onclick')?.includes("'" + pageId + "'"));
+
+    if (matching) matching.classList.add('active');
+  }
+
+  document.getElementById('navLinks').classList.remove('open');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+function setStatus(message) {
+  document.getElementById('statusText').textContent = message;
+}
+
+function showResult() {
+  document.getElementById('resultBox').classList.add('show');
+}
+
+async function startJadibot() {
+  if (requestActive) return;
+
+  const phoneInput = document.getElementById('phoneNumber');
+  const phoneNumber = phoneInput.value.replace(/\D/g, '');
+
+  if (!phoneNumber || phoneNumber.length < 9 || phoneNumber.length > 15) {
+    alert('Masukkan nomor WhatsApp yang valid.');
+    phoneInput.focus();
+    return;
+  }
+
+  if (!API_URL) {
+    await loadApiConfig();
+  }
+
+  if (!API_URL) {
+    alert('API belum tersedia. Periksa file asaa.json.');
+    return;
+  }
+
+  if (pollingTimer) {
+    clearInterval(pollingTimer);
+    pollingTimer = null;
+  }
+
+  requestActive = true;
+  currentPairingCode = '';
+
+  const button = document.getElementById('startButton');
+  const codeElement = document.getElementById('pairingCode');
+  const copyButton = document.getElementById('copyButton');
+
+  button.disabled = true;
+  button.textContent = 'Memproses...';
+
+  codeElement.textContent = '';
+  copyButton.style.display = 'none';
+
+  showResult();
+  setStatus('Mengirim permintaan ke server Zhenith...');
+
+  try {
+    const response = await fetch(API_URL + '/api/jadibot', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        phoneNumber
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || 'Gagal membuat permintaan Jadibot.');
+    }
+
+    if (!data.requestId) {
+      throw new Error('Server tidak memberikan request ID.');
+    }
+
+    setStatus('Permintaan diterima. Menunggu kode pairing...');
+    await checkRequest(data.requestId);
+
+    if (requestActive) {
+      pollingTimer = setInterval(() => {
+        checkRequest(data.requestId);
+      }, 2000);
+    }
+
+  } catch (error) {
+    setStatus('Gagal: ' + error.message);
+    finishRequest();
+  }
+}
+
+async function checkRequest(requestId) {
+  try {
+    const response = await fetch(
+      API_URL + '/api/jadibot/' + encodeURIComponent(requestId),
+      { cache: 'no-store' }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || 'Gagal memeriksa status.');
+    }
+
+    if (data.pairingCode) {
+      currentPairingCode = String(data.pairingCode);
+      document.getElementById('pairingCode').textContent = currentPairingCode;
+      document.getElementById('copyButton').style.display = 'block';
+
+      setStatus('Kode pairing berhasil dibuat. Masukkan kode ini di WhatsApp Linked Devices.');
+      finishRequest();
+      return;
+    }
+
+    if (data.status === 'waiting' || data.status === 'creating') {
+      setStatus('Server sedang menyiapkan session WhatsApp...');
+      return;
+    }
+
+    if (data.status === 'connected' || data.status === 'success') {
+      setStatus('Session berhasil terhubung.');
+      finishRequest();
+      return;
+    }
+
+    if (data.status === 'failed' || data.status === 'error') {
+      throw new Error(data.error || data.message || 'Proses Jadibot gagal.');
+    }
+
+    setStatus('Status: ' + (data.status || 'Menunggu respons server...'));
+
+  } catch (error) {
+    setStatus('Gagal: ' + error.message);
+    finishRequest();
+  }
+}
+
+function finishRequest() {
+  if (pollingTimer) {
+    clearInterval(pollingTimer);
+    pollingTimer = null;
+  }
+
+  requestActive = false;
+
+  const button = document.getElementById('startButton');
+  button.disabled = false;
+  button.textContent = 'Generate Pairing Code →';
+}
+
+async function copyPairingCode() {
+  if (!currentPairingCode) return;
+
+  try {
+    await navigator.clipboard.writeText(currentPairingCode);
+    document.getElementById('copyButton').textContent = 'Berhasil Disalin ✓';
+
+    setTimeout(() => {
+      document.getElementById('copyButton').textContent = 'Salin Kode';
+    }, 2000);
+  } catch {
+    const textArea = document.createElement('textarea');
+    textArea.value = currentPairingCode;
+    document.body.appendChild(textArea);
+    textArea.select();
+    document.execCommand('copy');
+    textArea.remove();
+
+    document.getElementById('copyButton').textContent = 'Berhasil Disalin ✓';
+  }
+}
+
+document.getElementById('phoneNumber').addEventListener('keydown', event => {
+  if (event.key === 'Enter') startJadibot();
+});
+
+loadApiConfig();
+</script>
+
+</body>
+</html>
